@@ -51,3 +51,9 @@ suites:
     run_list:
       - recipe[test::kitchen_sudoers]
       - recipe[test::nfs]
+  - name: config
+    provisioner:
+      named_run_list: config
+    run_list:
+      - recipe[test::kitchen_sudoers]
+      - recipe[test::config]
