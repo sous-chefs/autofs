@@ -6,7 +6,7 @@ description      'Installs/Configures autofs Server'
 source_url       'https://github.com/sous-chefs/autofs'
 issues_url       'https://github.com/sous-chefs/autofs/issues'
 chef_version     '>= 15.3'
-version          '3.1.1'
+version          '3.2.0'
 
 supports 'debian'
 supports 'ubuntu'

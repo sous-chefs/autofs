@@ -1,5 +1,12 @@
 # AutoFS Cookbook CHANGELOG
 
+## [3.2.0](https://github.com/sous-chefs/autofs/compare/v3.1.1...v3.2.0) (2026-12-23)
+
+
+### Features
+
+* manage direct autofs maps independently and remove individual entries ([#675](https://github.com/sous-chefs/autofs/issues/675)) ([b46f7b8](https://github.com/sous-chefs/autofs/commit/b46f7b868439492cb272d1bf4861b146c679ca8b))
+
 ## [3.1.1](https://github.com/sous-chefs/autofs/compare/v3.1.0...v3.1.1) (2026-03-19)
 
 
