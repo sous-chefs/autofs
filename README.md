@@ -17,7 +17,7 @@ This cookbook does not concern itself with managing an NFS server.
 
 ## Requirements
 
-- Chef Infra Client 12.21 or higher
+- Chef Infra Client 15.3 or higher
 
 ## Platforms
 
@@ -56,6 +56,50 @@ nfs '/mnt/nfs' do
   options 'sync'
 end
 ```
+
+### Map lifecycle
+
+Use `automaster_entry` to declare the master options for a shared map.
+When a `map_entry` omits `mount_point`, the cookbook respects an explicit
+master entry for that file. Otherwise it derives the mount from the map
+basename, for example `/home` for both `/etc/auto.home` and `/etc/home`.
+Multiple direct maps may share `/-`. Matching ignores leading whitespace,
+accepts tabs and leaves comments and similar names alone. Repeated lines for
+a managed key or master pair collapse into one entry.
+
+```ruby
+automaster_entry '/-' do
+  map '/etc/auto.top'
+  options ['--timeout', '120']
+end
+
+map_entry '/top' do
+  map '/etc/auto.top'
+  options %w(ro sync)
+  location 'files:/top'
+end
+
+nfs '/backup' do
+  map '/etc/auto.backup'
+  server '2001:db8::7'
+  export '/backup'
+  master_options '--timeout=60'
+end
+```
+
+- All three resources accept `master_path` (default `/etc/auto.master`).
+  The parent directories for map and master files must exist.
+- Set `manage_service false` to skip service startup, enablement and reloads.
+  Set `manage_packages false` to skip package installation. Both default to true.
+- For `map_entry` and `nfs`, use `manage_master false` for an externally
+  maintained master file. Set `master_options` for an automatically generated
+  master entry. Specify the same options for every key sharing a map.
+- Map options use commas. Master options use spaces. Both accept strings
+  or arrays. Both `nfs` and `nfs4` install the client utilities. Provide
+  `location` directly or supply the NFS `server` and `export` separately.
+- Use `action :delete` on `map_entry` or `nfs` with the original key and map
+  to remove just that key. Use `action :delete` on `automaster_entry` to
+  remove a mount and map pair. Deletion leaves other entries and files in place.
 
 ## Original Authors
 
